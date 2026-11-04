@@ -142,7 +142,7 @@ a|
 * Cloud Volumes ONTAP
 | On-premises ONTAP system
 
-| S3-compatible object storage (ONTAP volumes only)
+| S3-compatible object storage (ONTAP volumes and Kubernetes workloads only)
 | On-premises ONTAP system
 | On-premises ONTAP system
 

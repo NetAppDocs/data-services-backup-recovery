@@ -26,8 +26,8 @@ include::_include/ncl-object-storage-limitations.adoc[]
 * Choosing I-groups is not supported.
 * Choosing QOS (maximum throughput) options is not supported.
 
-== Standard deployment mode only
-This NetApp Backup and Recovery version works only in standard deployment mode, not restricted or private modes. 
+//== Standard deployment mode only
+//This NetApp Backup and Recovery version works only in standard deployment mode, not restricted or private modes. 
 
 == Windows cluster name restriction
 
