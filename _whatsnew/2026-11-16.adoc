@@ -5,11 +5,10 @@ In this release, NetApp Backup and Recovery introduces the NetApp Console local 
 * *Azure Blob storage as a backup target*: You can now back up on-premises ONTAP volumes, including FlexGroup volumes, to Azure Blob storage and restore from those backups. You can create a new storage account or use an existing one.
 * *S3-compatible object storage as a backup target*: You can now back up on-premises ONTAP volumes to third-party S3-compatible object storage, such as Wasabi or MinIO, in addition to StorageGRID and ONTAP S3. DataLock, archival, and MetroCluster configurations are not supported with S3-compatible object storage.
 * *StorageGRID archival to AWS or Azure*: You can now tier older StorageGRID backups to Amazon S3 (S3 Glacier or S3 Glacier Deep Archive) or to Azure Blob storage for lower-cost, long-term retention.
-* *AWS PrivateLink support*: You can now send backup traffic to Amazon S3 through an S3 interface endpoint in your VPC instead of the public S3 endpoint.
-* *Azure private endpoint support*: NetApp Backup and Recovery can now create a private endpoint for the storage account in a subnet that you choose, so that backup traffic stays on your private network.
-* *Proxy support*: NetApp Backup and Recovery now sends its cloud traffic through the proxy that you configure in NetApp Console local deployment. Explicit proxies with or without a login, and explicit proxies that inspect TLS traffic by using your CA certificate, are supported. Transparent proxies are not supported.
-* *ADC no proxy*: You can now specify the hosts that the ADC reaches directly instead of through the proxy. The ADC runs browse, file and folder restore, and ransomware scans.
-* *Index catalog on an ONTAP NFS volume*: You can now store the index catalog used by Search & Restore on an ONTAP NFS volume that you select, instead of on local storage on the NetApp Console local deployment cluster.
+* *AWS PrivateLink support*: You can now send backup traffic to Amazon S3 through a private S3 interface endpoint in your VPC instead of the public S3 endpoint.
+* *Azure Private Link support*: NetApp Backup and Recovery can now create an Azure private endpoint for the storage account in a subnet that you choose, so that backup traffic stays on your private network.
+* *Proxy support*: NetApp Backup and Recovery can now send cloud traffic through the proxy that you configure in NetApp Console local deployment. Explicit proxies with or without a login, and explicit proxies that inspect TLS traffic by using your CA certificate, are supported. Transparent proxies are not supported.
+* *Index catalog on an ONTAP NFS volume*: You can now store the index catalog used by ONTAP Volumes Search & Restore on an ONTAP NFS volume that you select, instead of on local storage on the NetApp Console local deployment cluster.
 
 Google Cloud Storage is not supported as a backup target in NetApp Console local deployment.
 
