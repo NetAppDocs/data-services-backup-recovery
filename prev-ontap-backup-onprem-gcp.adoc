@@ -15,13 +15,9 @@ summary: Protect your VMware workloads with NetApp Backup and Recovery.
 [.lead]
 In NetApp Backup and Recovery, you can back up volume data from your on-premises ONTAP systems to a secondary storage system and to Google Cloud Storage. Use this page to prepare your environment and activate backups.
 
+NOTE: NetApp Console local deployment doesn't support Google Cloud Storage as a backup target. The steps on this page apply only to NetApp Console.
+
 NOTE: "On-premises ONTAP systems" include FAS, AFF, and ONTAP Select systems.
-
-
-NOTE: To switch to and from NetApp Backup and Recovery workloads, refer to link:br-start-switch-ui.html[Switch to different NetApp Backup and Recovery workloads].
-
-
-
 
 
 == Identify the connection method

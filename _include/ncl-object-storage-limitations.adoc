@@ -1,0 +1,5 @@
+In NetApp Console local deployment, you can back up workloads to Amazon S3, Azure Blob storage, StorageGRID, and ONTAP S3. The following object storage limitations apply:
+
+* Google Cloud Storage isn't supported as a backup target.
+* S3-compatible object storage is supported only for ONTAP volume and Kubernetes workloads.
+* DataLock and archiving aren't supported for backups to S3-compatible object storage.

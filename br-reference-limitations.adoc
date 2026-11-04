@@ -46,8 +46,6 @@ FlexVol volumes have no such limitation: you can select all FlexVol volumes in y
 
 == Backup-to-object limitations for ONTAP volumes
  
-* In the Backup and Recovery preview release for NetApp Console local deployment, backups to object storage are supported only for ONTAP S3 and StorageGRID destinations. Backup archiving is not supported in this preview release.
-
 * When backing up data, NetApp Backup and Recovery will not maintain NetApp Volume Encryption (NVE). This means that encrypted data on the NVE volume will be decrypted while the data is being transferred to the destination and the encryption will not be maintained. 
 + 
 For an explanation about these encryption types, refer to 
@@ -82,6 +80,10 @@ https://docs.netapp.com/us-en/ontap/encryption-at-rest/configure-netapp-volume-e
 * ONTAP does not support fan-out of SnapMirror relationships from a single volume to multiple object stores; therefore, this configuration is not supported by NetApp Backup and Recovery.
 
 * WORM/Compliance mode on an object store is supported on Amazon S3, Google Cloud Platform (GCP), Azure, and StorageGRID at this time. This is known as the DataLock feature, and it must be managed by using NetApp Backup and Recovery settings, not by using the cloud provider interface.
+
+=== Object storage limitations in NetApp Console local deployment
+
+include::_include/ncl-object-storage-limitations.adoc[]
 
 == Restore limitations for ONTAP volumes
 

@@ -15,9 +15,9 @@ summary: Review these NetApp Backup and Recovery limitations before using Backup
 [.lead]
 Review the current limitations and workarounds for Kubernetes workloads in NetApp Backup and Recovery.
 
-== Limitation in the Backup and Recovery preview for NetApp Console local deployment
- 
-In the Backup and Recovery preview release for NetApp Console local deployment, backups to object storage are supported only for ONTAP S3 and StorageGRID destinations. Backup archiving is not supported in this preview release.
+== Object storage limitations in NetApp Console local deployment
+
+include::_include/ncl-object-storage-limitations.adoc[]
 
 == Changing the protection policy for an application
 

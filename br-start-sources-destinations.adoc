@@ -80,6 +80,15 @@ a|
 
 NOTE: References to "on-premises ONTAP system" include FAS, AFF, and ONTAP Select systems.
 
+[NOTE]
+=====
+Notes regarding supported source, secondary, and destination object storage in NetApp Console local deployment:
+
+* NetApp Console local deployment supports only on-premises ONTAP systems as source and secondary systems. Cloud Volumes ONTAP, Amazon FSx for NetApp ONTAP, and Google Cloud NetApp Volumes systems aren't supported. 
+* Google Cloud Storage isn't supported as a backup destination. Amazon S3, Azure Blob, StorageGRID, ONTAP S3, and S3-compatible storage are supported. 
+* S3-compatible storage is supported only for ONTAP volume and Kubernetes workloads.
+=====
+
 === Supported restore destinations
 
 You can restore data from a backup file, virtual machine, database, or Kubernetes resource that resides in a secondary system (a replicated volume) or in object storage (a backup file) to the following systems. Snapshots reside on the source system and can be restored only to that same system.
@@ -147,3 +156,5 @@ Keep the following restore considerations in mind:
 * Restoring from Amazon S3 to Amazon FSx for NetApp ONTAP must follow this order: Amazon S3 to Cloud Volumes ONTAP, and then Cloud Volumes ONTAP to Amazon FSx for NetApp ONTAP.
 
 NOTE: References to "on-premises ONTAP system" include FAS, AFF, and ONTAP Select systems.
+
+NOTE: In NetApp Console local deployment, you can restore only to on-premises ONTAP systems. Cloud Volumes ONTAP, Amazon FSx for NetApp ONTAP, and Google Cloud NetApp Volumes systems aren't supported, and you can't restore from Google Cloud Storage.
