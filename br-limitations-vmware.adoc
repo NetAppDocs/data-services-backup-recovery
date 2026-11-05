@@ -15,11 +15,15 @@ summary: Review these NetApp Backup and Recovery limitations before using Backup
 [.lead]
 Review these limitations before using NetApp Backup and Recovery for VMware workloads.
 
-NetApp Backup and Recovery does not support the following actions for VMware workloads:
+NetApp Backup and Recovery does not support the following actions and configurations for VMware workloads:
 
 * vVol support
 * Email integration
 * Role-based access control (RBAC) support
+* S3-compatible object storage is not supported for VMware workloads.
+
+== Object storage limitations in NetApp Console
+include::_include/console-object-storage-limitations.adoc[]
 
 == Object storage limitations in NetApp Console local deployment
 

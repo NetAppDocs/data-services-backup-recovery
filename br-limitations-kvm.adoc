@@ -35,6 +35,7 @@ The following configurations are not supported:
 * Disks spanned across multiple NFS mount points or shares
 * RAW disk format
 * Storage pool types other than NetFS (only NetFS is supported)
+* S3-compatible object storage is not supported for KVM workloads.
 
 == Object storage limitations in NetApp Console local deployment
 
