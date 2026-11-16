@@ -36,6 +36,19 @@ The following diagram shows the *private connection* method and the connections 
 
 image:diagram_cloud_backup_onprem_azure_private.png[A diagram showing how NetApp Backup and Recovery communicates over a private connection with the volumes on the cluster and the Azure Blob storage where the backup files are located.]
 
+== Requirements for NetApp Console local deployment
+
+NetApp Console local deployment doesn't use a Console agent. If you use Backup and Recovery in NetApp Console local deployment, skip the Console agent sections on this page and meet the following requirements instead.
+
+* *Credentials*: Add an Azure credential in NetApp Console local deployment that has access to the subscription you back up to.
+* *Permissions*: The credential needs permissions to create and read storage accounts and their keys. If you use a private endpoint, it also needs permissions to create private endpoints, private DNS zones, and virtual network links, and to read the virtual network and subnet.
+* *Network*:
+** The ONTAP intercluster LIFs need HTTPS (port 443) access to `<storage-account>.blob.core.windows.net`, through the private endpoint if you use one.
+** The NetApp Console local deployment cluster needs HTTPS access to `management.azure.com`, `login.microsoftonline.com`, and `<storage-account>.blob.core.windows.net`, either directly or through your proxy.
+* *DataLock and archival*: DataLock and Azure archive storage tiers are supported, as they are in NetApp Console.
+* *Proxy*: If you configured a proxy in NetApp Console local deployment, Backup and Recovery sends its requests to Azure through the proxy. Backup and restore data transfers from ONTAP to Azure Blob storage never use the proxy, so make sure the ONTAP network can reach the storage account. Unlike AWS PrivateLink, traffic to an Azure private endpoint isn't excluded from the proxy automatically. Some restore operations (browse, file and folder restore, and ransomware scans) send their Azure storage traffic through the proxy. They reach the private endpoint only if the proxy resolves the storage account to its private IP address.
+* *Azure private endpoint*: See <<Prepare Azure Blob as your backup target>> for the requirements.
+
 == Prepare your Console agent
 
 The Console agent is the main software for NetApp Console functionality. A Console agent is required to back up and restore your ONTAP data.
@@ -205,6 +218,20 @@ include::../_include/backup-onprem-prepare-source-destination-systems-for-repl.a
 Note that NetApp Backup and Recovery supports _Azure access policies_ as the permission model. The _Azure role-based access control_ (Azure RBAC) permission model is not currently supported.
 
 . If you want to have a more secure connection over the public internet from your on-prem data center to the VNet, there is an option to configure an Azure Private Endpoint in the activation wizard. In this case you will need to know the VNet and Subnet for this connection. https://docs.microsoft.com/en-us/azure/private-link/private-endpoint-overview[Refer to details about using a Private Endpoint^].
++
+[NOTE]
+====
+In NetApp Console local deployment, when you select a subnet in the activation wizard, Backup and Recovery:
+
+* Creates a private endpoint for the storage account in that subnet
+* Creates or reuses the private DNS zone `privatelink.blob.core.windows.net` and adds a record for the storage account
+* Links the private DNS zone to the virtual network
+
+ONTAP then reaches the storage account through its private IP address. If you already manage the private endpoint yourself, you can skip its creation. The following requirements apply:
+
+* Private network connectivity exists from your data center to the virtual network, for example a VPN or Azure ExpressRoute, for the ONTAP intercluster LIFs.
+* The DNS servers that ONTAP uses resolve `<storage-account>.blob.core.windows.net` to the private endpoint's IP address, for example by forwarding to Azure private DNS.
+====
 
 === Create your Azure Blob storage account
 

@@ -38,6 +38,23 @@ image:diagram_cloud_backup_onprem_aws_private.png[A diagram showing how NetApp B
 
 NOTE: If you use a private VPC endpoint for backup or restore data transfers, it takes precedence over any configured proxy connection.
 
+== Requirements for NetApp Console local deployment
+
+NetApp Console local deployment doesn't use a Console agent. If you use Backup and Recovery in NetApp Console local deployment, skip the Console agent sections on this page and meet the following requirements instead.
+
+* *Credentials*: Add your AWS account credentials (access key ID and secret access key) in NetApp Console local deployment. Backup and Recovery uses them to create and configure buckets and to read backups during browse and restore.
+* *Permissions*: The AWS user needs permissions to do the following:
+** Create and configure S3 buckets: tagging, encryption, object lock, lifecycle rules, bucket policy, ownership controls, and public access block
+** List, read, and delete objects in the backup bucket
+** Describe KMS keys, if you use your own encryption key
+** Describe VPC endpoints, VPCs, and regions (EC2), if you use AWS PrivateLink
+** Read bucket size metrics (CloudWatch)
+* *Network*:
+** The ONTAP intercluster LIFs need HTTPS (port 443) access to the S3 endpoint, or to the VPC endpoint if you use AWS PrivateLink.
+** The NetApp Console local deployment cluster needs HTTPS access to the following AWS endpoints, either directly or through your proxy: `s3.<region>.amazonaws.com`, `*.s3.<region>.amazonaws.com`, `ec2.<region>.amazonaws.com`, `kms.<region>.amazonaws.com`, and `monitoring.<region>.amazonaws.com`.
+* *Proxy*: If you configured a proxy in NetApp Console local deployment, Backup and Recovery sends its requests to AWS through the proxy. Backup and restore data transfers from ONTAP to S3 never use the proxy, so make sure the ONTAP network can reach Amazon S3. Traffic to S3 through a VPC endpoint doesn't use the proxy. Other AWS requests, such as the VPC endpoint lookup and KMS requests, still use the proxy.
+* *AWS PrivateLink*: See <<Configure your system for a private connection using a VPC endpoint interface>> for the requirements.
+
 == Prepare your Console agent
 
 The Console agent is the main software for NetApp Console functionality. A Console agent is required to back up and restore your ONTAP data.
@@ -265,6 +282,19 @@ Refer to https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/ta
 If you want to use a standard public internet connection, then all the permissions are set by the Console agent and there is nothing else you need to do. 
 
 If you want to have a more secure connection over the internet from your on-prem data center to the VPC, there's an option to select an AWS PrivateLink connection in the Backup activation wizard. It's required if you plan to use a VPN or AWS Direct Connect to connect your on-premises system through a VPC Endpoint interface that uses a private IP address. 
+
+[NOTE]
+====
+In NetApp Console local deployment, Backup and Recovery looks up the DNS name of the VPC endpoint that you select in the activation wizard and configures ONTAP to send backup data to it. Bucket operations from NetApp Console local deployment use the same endpoint. The following requirements apply:
+
+* The endpoint is an S3 *interface* endpoint in the bucket's region, and it's in the available state.
+* Private network connectivity exists from your data center to the VPC, for example a Site-to-Site VPN or AWS Direct Connect. Both the ONTAP intercluster LIFs and the NetApp Console local deployment cluster need this connectivity.
+* The endpoint's security group allows inbound HTTPS (port 443) from those networks.
+* The DNS servers that ONTAP and NetApp Console local deployment use resolve the endpoint name (`*.vpce.amazonaws.com`) to the endpoint's private IP addresses. Don't override the name with host file entries.
+* The CA certificates for the Amazon S3 endpoint are installed on the ONTAP cluster, so ONTAP connects to the endpoint over HTTPS.
+
+In the activation wizard, select the IPspace of the intercluster LIFs, enable *Private Endpoint Configuration*, and select the VPC endpoint. Skip the step about the Console agent's security group.
+====
 
 .Steps
 

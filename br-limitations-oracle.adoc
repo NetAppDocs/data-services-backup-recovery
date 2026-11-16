@@ -23,9 +23,6 @@ The following actions are not supported for Oracle Database workloads in the pre
 * Oracle Data Guard configurations that use RAC, and Oracle Active Data Guard configurations are not supported.
 * S3-compatible object storage is not supported for Oracle Database workloads.
 
-== Object storage limitations in NetApp Console
-include::_include/console-object-storage-limitations.adoc[]
-
 == Object storage limitations in NetApp Console local deployment
 
 include::_include/ncl-object-storage-limitations.adoc[]

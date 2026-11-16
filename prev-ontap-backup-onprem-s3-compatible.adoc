@@ -49,6 +49,17 @@ Keep in mind the following points when backing up to S3-compatible storage:
 
 //NOTE: To switch to and from NetApp Backup and Recovery workloads, refer to link:br-start-switch-ui.html[Switch to different NetApp Backup and Recovery workloads].
 
+== Requirements for NetApp Console local deployment
+
+NetApp Console local deployment doesn't use a Console agent. If you use Backup and Recovery in NetApp Console local deployment, skip the Console agent sections on this page and meet the following requirements instead.
+
+* *Connection details*: You need the endpoint of the object storage (host name or IP address, and port), and an access key and secret key for it. You don't need a cloud region.
+* *Bucket*: Backup and Recovery creates the bucket on the object storage. You can't use an existing bucket.
+* *Network and DNS*: Both the NetApp Console local deployment cluster and the ONTAP intercluster LIFs need HTTPS access to the endpoint. Their DNS must resolve the endpoint's host name.
+* *Certificates*: Install the CA certificates that signed the endpoint's certificate (the root certificate and any intermediate certificates) on each ONTAP cluster that backs up to or restores from the object storage. ONTAP then connects to the endpoint over HTTPS.
+* *Proxy*: Backup and Recovery connects to S3-compatible storage directly. However, browse, file and folder restore, and ransomware scan operations send their traffic through the proxy configured in NetApp Console local deployment. Make sure the proxy can reach the object storage.
+* *Performance*: Backup and restore speed depends on the object storage. For performance equivalent to Amazon S3, the object storage must provide equivalent latency and IOPS.
+
 == Prepare your Console agent
 
 The Console agent is the main software for NetApp Console functionality. A Console agent is required to back up and restore your ONTAP data.

@@ -15,7 +15,7 @@ summary: NetApp Backup and Recovery needs to first discover data in order for yo
 [.lead]
 Review these limitations before using NetApp Backup and Recovery for SQL Server workloads.
 
-== Object storage limitations in NetApp Console
+== Object storage limitations
 
 * S3-compatible object storage is not supported for SQL Server workloads.
 
