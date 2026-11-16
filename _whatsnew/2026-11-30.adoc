@@ -1,5 +1,5 @@
-=== General NetApp Backup and Recovery enhancement
-In this release, NetApp Backup and Recovery introduces the NetApp Console local deployment GA release for all workloads. NetApp Console local deployment is a standalone deployment of the NetApp Console that you can install on your own infrastructure. The GA release brings the following new features:
+=== NetApp Console local deployment GA release support
+In this release, NetApp Backup and Recovery now supports the NetApp Console local deployment GA release for all workloads. NetApp Console local deployment is a standalone deployment of the NetApp Console that you can install on your own infrastructure. The GA release brings the following new features:
 
 * *Amazon S3 as a backup target*: You can now back up on-premises ONTAP volumes, including FlexGroup volumes, to Amazon S3 and restore from those backups. You can create a new bucket or use an existing one, and use DataLock to protect backups from deletion and modification.
 * *Azure Blob storage as a backup target*: You can now back up on-premises ONTAP volumes, including FlexGroup volumes, to Azure Blob storage and restore from those backups. You can create a new storage account or use an existing one.
