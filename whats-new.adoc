@@ -14,6 +14,12 @@ summary: Learn what's new in NetApp Backup and Recovery.
 [.lead]
 Learn about new features, enhancements, and fixes in NetApp Backup and Recovery.
 
+== 30 November 2026
+
+This NetApp Backup and Recovery release includes the following updates.
+
+include::_whatsnew/2026-11-30.adoc[]
+
 == 23 November 2026
 
 This NetApp Backup and Recovery release includes the following updates.
