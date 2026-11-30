@@ -46,7 +46,7 @@ If you already have a Console agent deployed in your Azure VNet or on your premi
 
 If not, then you'll need to create a Console agent in one of those locations to back up ONTAP data to Azure Blob storage. You can't use a Console agent that's deployed in another cloud provider.
 
-To back up to Azure Blob storage in Azure China (21Vianet), you must deploy the Console agent in an Azure China region in standard mode. A Console agent that you've installed on your premises, in a commercial Azure region, or in Azure Government can't back up to Azure China.
+To back up to Azure Blob storage in Azure China (21Vianet), you must deploy the Console agent in the China North 3 region in standard mode. A Console agent that you've installed on your premises, in a commercial Azure region, or in Azure Government can't back up to Azure China.
 
 * https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html[Learn about Console agents^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-azure.html[Install a Console agent in Azure^]
@@ -164,7 +164,7 @@ You'll need to verify license requirements for both Azure and the Console:
 
 You can create backups from on-premises systems to Azure Blob in all Azure commercial regions and Azure Government regions. You specify the region where the backups will be stored when you set up the service.
 
-You can also create backups to Azure Blob in Azure China (21Vianet) regions (China East, China East 2, China East 3, China North, China North 2, and China North 3) when the Console agent is deployed in an Azure China region. The Console agent uses the Azure China endpoints automatically based on its region, and the backup storage account is created in the Console agent's region.
+You can also create backups to Azure Blob in the Azure China (21Vianet) North 3 region when the Console agent is deployed in the China North 3 region. Other Azure China regions aren't supported. The Console agent uses the Azure China endpoints automatically based on its region, and the backup storage account is created in the Console agent's region.
 
 == Prepare your ONTAP clusters
 
