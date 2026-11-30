@@ -324,7 +324,7 @@ TIP: To find the node IP addresses, run `kubectl get nodes -o wide` and use the 
 
 .Result
 
-NetApp Console local deployment mounts the volume, which takes about 4 to 8 minutes. After the Indexed Catalog has been activated, the system is shown as "Active".
+NetApp Console local deployment mounts the volume, which takes about 7 to 9 minutes. After the Indexed Catalog has been activated, the system is shown as "Active".
 
 .Things to know
 
@@ -332,7 +332,7 @@ NetApp Console local deployment mounts the volume, which takes about 4 to 8 minu
 * If you grow the volume in ONTAP, Backup and Recovery doesn't show the new size until you unmount and mount the volume again. The persistent volume doesn't grow on its own when the ONTAP volume grows.
 * You can unmount the volume later. Unmounting turns off indexing for all systems. The ONTAP volume and its data aren't deleted.
 
-CAUTION: Don't disable indexing. Disabling indexing might corrupt the catalog files. This includes unmounting the catalog volume, which turns off indexing for all systems.
+CAUTION: Don't disable indexing. Disabling indexing might corrupt the catalog files.
 
 === Unmount the catalog volume
 
@@ -346,7 +346,7 @@ If you need to stop using the catalog volume, you can unmount it.
 
 .Result
 
-Unmounting takes about 3 to 5 minutes. Indexing is turned off for all systems, and the catalog returns to local storage on the NetApp Console local deployment cluster. Nothing is copied back from the volume, and the ONTAP volume and its data aren't deleted. To use indexing again, select *Enable indexing* and select a volume.
+Unmounting takes about 3 to 5 minutes. Indexing is turned off for all systems, and the catalog no longer uses the volume. Nothing is copied back from the volume, and the ONTAP volume and its data aren't deleted. To use indexing again, select *Enable indexing* and select a volume.
 
 You can't unmount the volume while a volume is being mounted, while indexing is being enabled, or while a re-index is running.
 
