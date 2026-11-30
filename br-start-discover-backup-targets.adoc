@@ -21,6 +21,8 @@ Configure your backup targets (Amazon Web Services (AWS) S3, ONTAP S3, S3-compat
 
 You can discover these targets automatically or manually add them.
 
+NOTE: NetApp Console local deployment doesn't support Google Cloud Storage as a backup target. The *GCP* option isn't available in Console local deployment.
+
 Provide credentials to access the storage account. NetApp Backup and Recovery uses these credentials to discover and verify access to your backup target buckets.
 
 .Before you begin

@@ -15,13 +15,9 @@ summary: "Back up on-premises ONTAP volume data to Google Cloud Storage with Net
 [.lead]
 Back up volume data from your on-premises ONTAP systems to Google Cloud Storage and to a secondary storage system by using NetApp Backup and Recovery. Prepare your environment, and then activate backups.
 
+NOTE: NetApp Console local deployment doesn't support Google Cloud Storage as a backup target. The steps on this page apply only to NetApp Console.
+
 NOTE: "On-premises ONTAP systems" include FAS, AFF, and ONTAP Select systems.
-
-
-NOTE: To switch to and from NetApp Backup and Recovery workloads, refer to link:br-start-switch-ui.html[Switch to different NetApp Backup and Recovery workloads].
-
-
-
 
 
 == Identify the connection method

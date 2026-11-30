@@ -21,7 +21,6 @@ The following unsupported actions and configurations apply to KVM workloads in N
 
 The following actions are not supported:
 
-* In the Backup and Recovery preview release for NetApp Console local deployment, backups to object storage are supported only for ONTAP S3 and StorageGRID destinations. Backup archiving is not supported in this preview release.
 * Clone, mount, or unmount VMs
 * Protect VMs stored on SAN
 * Protect applications
@@ -36,6 +35,11 @@ The following configurations are not supported:
 * Disks spanned across multiple NFS mount points or shares
 * RAW disk format
 * Storage pool types other than NetFS (only NetFS is supported)
+* S3-compatible object storage is not supported for KVM workloads.
+
+== Object storage limitations in NetApp Console local deployment
+
+include::_include/ncl-object-storage-limitations.adoc[]
 
 == Troubleshooting notes
 Note the following when you use KVM workloads with NetApp Backup and Recovery.

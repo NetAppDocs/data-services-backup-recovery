@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: br-use-kubernetes-protect-overview.html
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery
-summary: "Protect Kubernetes applications and application data from on-premises ONTAP systems to Amazon Web Services, Microsoft Azure, Google Cloud Platform, and StorageGRID."
+summary: You can protect Kubernetes applications and application data from on-premises ONTAP systems to cloud providers, ensuring that your data is protected.
 ---
 
 = Kubernetes protection workflow with NetApp Backup and Recovery
