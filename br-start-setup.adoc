@@ -51,12 +51,15 @@ After you configure the backup destination itself, add it as a backup destinatio
 
 You'll need to configure two sets of AWS S3 permissions:
 
-* Permissions for the Console agent to create and manage the S3 bucket.
+* Permissions to create and manage the S3 bucket. In NetApp Console, these permissions belong to the Console agent. In NetApp Console local deployment, which doesn't use a Console agent, these permissions belong to the AWS credentials that you add to NetApp Console local deployment.
 * Permissions for the on-premises ONTAP cluster so it can read and write data to the S3 bucket.
 
 .Steps
 
-. Confirm that the Console agent has the required permissions. For details, see https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-aws.html[NetApp Console policy permissions].
+. Confirm that the permissions to create and manage the S3 bucket are in place:
++
+* *NetApp Console*: Confirm that the Console agent has the required permissions. For details, see https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-aws.html[NetApp Console policy permissions].
+* *NetApp Console local deployment*: Add your AWS credentials to NetApp Console local deployment, and confirm that the AWS user has the required permissions. For the permission list, see link:prev-ontap-backup-onprem-aws.html#requirements-for-netapp-console-local-deployment[Requirements for NetApp Console local deployment].
 +
 NOTE: When creating backups in AWS China regions, you need to change the AWS Resource Name "arn" under all _Resource_ sections in the IAM policies from "aws" to "aws-cn"; for example `arn:aws-cn:s3:::netapp-backup-*`.
 
