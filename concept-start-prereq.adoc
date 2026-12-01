@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: concept-start-prereq.html
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, backup and recovery
-summary: Get started with NetApp Backup and Recovery by verifying the readiness of your operational environment, Console agent, and Console account. To use NetApp Backup and Recovery, you'll need these prerequisites.
+summary: "Verify the NetApp Console, object storage, and workload requirements for protecting ONTAP volumes, SQL Server, VMware, KVM, Oracle, Kubernetes, and Hyper-V with NetApp Backup and Recovery."
 ---
 = NetApp Backup and Recovery requirements
 :hardbreaks:
@@ -13,7 +13,7 @@ summary: Get started with NetApp Backup and Recovery by verifying the readiness 
 :table-caption!:
 
 [.lead]
-Before you begin using NetApp Backup and Recovery, ensure your NetApp Console and operational environment meet the following requirements.
+Verify that your NetApp Console and operational environment meet the requirements for protecting your ONTAP volume, database, virtual machine, and Kubernetes workloads with NetApp Backup and Recovery.
 
 == Prepare to use NetApp Backup and Recovery
 You access NetApp Backup and Recovery through NetApp Console. Perform these tasks to prepare the Console for Backup and Recovery, depending on whether you are using NetApp Console or NetApp Console local deployment.
@@ -63,7 +63,6 @@ Refer to https://docs.netapp.com/us-en/console-setup-admin/reference-iam-backup-
 To prepare to use NetApp Backup and Recovery on NetApp Console local deployment, you must:
 
 * Complete initial NetApp Console local deployment setup
-* Sign up for preview enrollment
 * Add at least one storage system
 * Enable Backup and Recovery
 * Grant access to resources for users
@@ -77,13 +76,10 @@ Complete the initial setup for NetApp Console local deployment if you haven't al
 
 https://docs.netapp.com/us-en/console-local/task-quick-start-console-setup.html[Getting started with NetApp Console local deployment^]
 
-==== Sign up for NetApp Backup and Recovery preview enrollment
-Sign up for NetApp Backup and Recovery preview on NetApp Console local deployment:
-
-https://forms.cloud.microsoft/pages/responsepage.aspx?id=oBEJS5uSFUeUS8A3RRZbOmNJwiQYiM5EhCH6-tDLH1hUMzBMVUY4Vk5DNDlRRzlKV1dORUlKQkUwNS4u&route=shorturl[Fill out the preview enrollment form^]
-
 ==== Add a storage system
 Before you can protect workloads in Backup and Recovery, you need to add an ONTAP storage system to the Console. 
+
+NOTE: NetApp Console local deployment supports only on-premises ONTAP systems (FAS, AFF, and ONTAP Select). Cloud Volumes ONTAP, Amazon FSx for NetApp ONTAP, and Google Cloud NetApp Volumes systems aren't supported.
 
 https://docs.netapp.com/us-en/console-local/task-add-systems.html[Add storage in NetApp Console local deployment^]
 
@@ -102,6 +98,8 @@ Refer to https://docs.netapp.com/us-en/console-setup-admin/reference-iam-backup-
 == Requirements for backups to object storage
 
 To use object storage as backup targets, you need an account with AWS S3, Google Cloud Storage, Azure Blob storage, StorageGRID, or ONTAP and the appropriate access permissions configured.
+
+NOTE: NetApp Console local deployment doesn't support Google Cloud Storage as a backup target.
 
 == Requirements for protecting ONTAP volume workloads
 To use NetApp Backup and Recovery for ONTAP volume workloads, you need the following prerequisites.
@@ -129,7 +127,7 @@ Some ONTAP features require specific ONTAP versions:
 | Back up or restore to S3-compatible object storage
 | 9.17.1 or later
 
-| Use more than 6 buckets per system across different cloud providers (up to 100 buckets maximum)
+| Use more than six buckets per system across different cloud providers (up to 100 buckets maximum)
 | 9.19.1 or later
 |===
 
@@ -139,7 +137,7 @@ For information about supported features, volume types, backup and restore desti
 
 To use NetApp Backup and Recovery for Microsoft SQL Server workloads, you need the following host system, space, and sizing prerequisites.
 
-NOTE: ONTAP 9.19.1 or later is required to support more than 6 buckets per system across different cloud providers (up to 100 buckets maximum).
+NOTE: ONTAP 9.19.1 or later is required to support more than six buckets per system across different cloud providers (up to 100 buckets maximum).
 
 [caption=]
 .Software and hardware requirements
@@ -154,9 +152,9 @@ NOTE: ONTAP 9.19.1 or later is required to support more than 6 buckets per syste
 For the latest information about supported versions, see the https://imt.netapp.com/matrix/imt.jsp?components=121074;&solution=1257&isHWU&src=IMT#welcome[NetApp Interoperability Matrix Tool^].
 | Microsoft SQL Server versions | Versions 2012 and later are supported for VMware Virtual Machine File System (VMFS) and VMware Virtual Machine Disk (VMDK) on NFS.
 
-| SnapCenter Server version | SnapCenter Server version 5.0 or greater is required if you are going to import your existing data from SnapCenter into NetApp Backup and Recovery.
+| SnapCenter Server version | SnapCenter Server version 5.0 or later is required to import your existing data from SnapCenter into NetApp Backup and Recovery.
 
-NOTE: If you already have SnapCenter, first check to be sure you've met the prerequisites before importing from SnapCenter. See link:concept-start-prereq-snapcenter-import.html[Prerequisites for importing resources from SnapCenter].
+NOTE: If you already have SnapCenter, confirm that you meet the prerequisites before importing from SnapCenter. See link:concept-start-prereq-snapcenter-import.html[Prerequisites for importing resources from SnapCenter].
 
 | Minimum RAM for the plug-in on the SQL Server host
 | 1 GB
@@ -164,7 +162,7 @@ NOTE: If you already have SnapCenter, first check to be sure you've met the prer
 | Minimum install and log space for the plug-in on the SQL Server host
 | 5 GB
 
-Allocate sufficient disk space and monitor the storage consumption by the logs folder. The log space required varies depending on the number of backups performed and the frequency of data protection operations. If there is not sufficient space, the logs will not be created for the operations. 
+Allocate sufficient disk space and monitor the storage consumption by the logs folder. The log space required varies depending on the number of backups performed and the frequency of data protection operations. If there isn't enough space, logs aren't created for the operations. 
 
 |Required software packages
 | * ASP.NET Core Runtime 10.0.10 Hosting Bundle
@@ -237,7 +235,7 @@ You need specific requirements to discover and protect your VMware workloads.
 
 |Connected storage
 a|
-* ONTAP 9.13.1 or later (ONTAP 9.19.1 or later is required to support more than 6 buckets per system across different cloud providers; up to 100 buckets maximum)
+* ONTAP 9.13.1 or later (ONTAP 9.19.1 or later is required to support more than six buckets per system across different cloud providers; up to 100 buckets maximum)
 * ASA r2 SAN-only systems (ONTAP 9.17.1 or later required)
 * Amazon FSx for NetApp ONTAP storage systems running version 9.13.1 or later
 * Google Cloud NetApp Volumes (ONTAP-mode and Flex Unified service level)
@@ -268,7 +266,7 @@ For more information about Backup and Recovery roles, refer to https://docs.neta
 == Requirements for protecting KVM workloads
 You need specific requirements to discover and protect KVM virtual machines.
 
-NOTE: ONTAP 9.19.1 or later is required to support more than 6 buckets per system across different cloud providers (up to 100 buckets maximum).
+NOTE: ONTAP 9.19.1 or later is required to support more than six buckets per system across different cloud providers (up to 100 buckets maximum).
 
 * A modern Linux distribution running kernel version 5.14.0-503.22.1.el9_5.x86_64 (longterm) or later
 * Your KVM hosts and VMs must be managed by a management platform. NetApp Backup and Recovery supports the following management platforms:
@@ -302,7 +300,7 @@ chown -R qemu:qemu <kvm_vm_mount_path> & chmod 771 <kvm_vm_mount_path>
 == Requirements for protecting Oracle Database workloads
 Ensure your environment meets specific requirements to discover and protect Oracle Database resources.
 
-NOTE: ONTAP 9.19.1 or later is required to support more than 6 buckets per system across different cloud providers (up to 100 buckets maximum).
+NOTE: ONTAP 9.19.1 or later is required to support more than six buckets per system across different cloud providers (up to 100 buckets maximum).
 
 [options="header"]
 |===
@@ -351,11 +349,12 @@ The host credentials you provide during discovery must have the following permis
 == Requirements for protecting Kubernetes applications
 You need specific requirements to discover Kubernetes resources and protect your Kubernetes applications.
 
-NOTE: ONTAP 9.19.1 or later is required to support more than 6 buckets per system across different cloud providers (up to 100 buckets maximum).
+NOTE: ONTAP 9.19.1 or later is required to support more than six buckets per system across different cloud providers (up to 100 buckets maximum).
 
 NOTE: NetApp strongly recommends assigning a static IP address to the Console agent you use for Kubernetes workloads to avoid issues if the agent IP address changes.
 
 * A primary ONTAP system (ASA r2 systems are not supported)
+** Amazon FSx for NetApp ONTAP is supported as primary or secondary storage with the disk-to-disk backup architecture. The Kubernetes cluster must be a self-managed cluster running on AWS.
 * NetApp Trident 25.06 to 26.06
 * NetApp Trident Protect 26.08 or later (installed on the Kubernetes cluster during discovery)
 * A Kubernetes cluster - Supported Kubernetes distributions and versions include those supported by https://docs.netapp.com/us-en/trident/trident-protect/trident-protect-requirements.html[Trident Protect].
@@ -372,7 +371,7 @@ Ensure your Hyper-V instance meets specific requirements to discover and protect
 |Requirement |Supported
 
 |Microsoft Hyper-V
-|2019, 2022 & 2025 editions
+|2019, 2022, and 2025 editions
 
 |ASP.NET Core Runtime
 |10.0.10 Hosting Bundle
@@ -405,9 +404,9 @@ a|
 * 1GB RAM minimum for the NetApp Hyper-V plug-in on the Hyper-V host
 * 5GB minimum installation and log space for the plug-in on the Hyper-V Host
 +
-NOTE: Ensure that you allocate enough disk space on the Hyper-V host for the logs folder and regularly monitor its usage. The required space depends on how often backups and data protection operations occur. If there isn't enough space, logs will not be generated.
+NOTE: Ensure that you allocate enough disk space on the Hyper-V host for the logs folder and regularly monitor its usage. The required space depends on how often backups and data protection operations occur. If there isn't enough space, logs aren't generated.
 
 .NetApp ONTAP configuration requirements
 
-* A primary ONTAP system (ONTAP 9.14.1 or later - ONTAP 9.19.1 or later is required to support more than 6 buckets per system across different cloud providers; up to 100 buckets maximum)
+* A primary ONTAP system (ONTAP 9.14.1 or later - ONTAP 9.19.1 or later is required to support more than six buckets per system across different cloud providers; up to 100 buckets maximum)
 * For Hyper-V deployments using SMB shares to store virtual machine data, ensure that the continuous availability share property is enabled on the ONTAP system. Refer to the https://docs.netapp.com/us-en/ontap/smb-hyper-v-sql/configure-shares-continuous-availability-task.html[ONTAP documentation^] for instructions.

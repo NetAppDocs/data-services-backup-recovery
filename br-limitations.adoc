@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: br-limitations.html
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Microsoft SQL Server database, SAP HANA database
-summary: NetApp Backup and Recovery needs to first discover data in order for you to use the service. During discovery, NetApp Backup and Recovery analyzes all volumes and files in systems within your organization. 
+summary: "Review known limitations for NetApp Backup and Recovery with SQL Server workloads." 
 ---
 
 = Known limitations with NetApp Backup and Recovery for SQL Server workloads
@@ -13,11 +13,15 @@ summary: NetApp Backup and Recovery needs to first discover data in order for yo
 :imagesdir: ./media/
 
 [.lead]
-Review these limitations before using NetApp Backup and Recovery for SQL Server workloads.
+Review the object storage, clone, and SnapCenter migration limitations of NetApp Backup and Recovery for SQL Server workloads before you protect your data.
 
-== Backup and Recovery preview for NetApp Console local deployment limitation
- 
-In the Backup and Recovery preview release for NetApp Console local deployment, backups to object storage are supported only for ONTAP S3 and StorageGRID destinations. Backup archiving is not supported in this preview release.
+== Object storage limitations
+
+* S3-compatible object storage is not supported for SQL Server workloads.
+
+== Object storage limitations in NetApp Console local deployment
+
+include::_include/ncl-object-storage-limitations.adoc[]
 
 == Clone lifecycle support
 
@@ -26,16 +30,13 @@ In the Backup and Recovery preview release for NetApp Console local deployment, 
 * Choosing I-groups is not supported.
 * Choosing QOS (maximum throughput) options is not supported.
 
-== Standard deployment mode only
-This NetApp Backup and Recovery version works only in standard deployment mode, not restricted or private modes. 
-
 == Windows cluster name restriction
 
 The Windows cluster name cannot contain an underscore (_) character.
 
 == SnapCenter migration issues
 
-The migration of resources from SnapCenter into NetApp Backup and Recovery has the following limitations.
+Limitations apply when you migrate resources from SnapCenter into NetApp Backup and Recovery.
 
 For details about how SnapCenter policies migrate to NetApp Backup and Recovery policies, see link:reference-policy-differences-snapcenter.html[Policies in SnapCenter compared to those in NetApp Backup and Recovery].
 
