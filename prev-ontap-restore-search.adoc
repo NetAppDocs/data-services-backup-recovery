@@ -102,7 +102,7 @@ For Search & Restore, the Console agent can be installed in the following locati
 References to "on-premises ONTAP systems" include FAS, AFF, and ONTAP Select systems.
 
 == Search & Restore prerequisites
-Ensure your environment meets these requirements before enabling Search & Restore:
+Confirm your environment meets these requirements before enabling Search & Restore:
 
 * Cluster requirements:
 ** The ONTAP version must be 9.8 or greater.
@@ -110,6 +110,7 @@ Ensure your environment meets these requirements before enabling Search & Restor
 ** You must configure an IPv4 NFS data LIF on the storage VM and an NFS export for the volume. Search & Restore supports both NFS and SMB/CIFS volumes.
 ** The SnapDiff RPC Server must be activated on the storage VM. The Console does this automatically when you enable Indexing on the system. (SnapDiff is the technology that quickly identifies the file and directory differences between snapshots.)
 * NetApp recommends mounting a separate volume on the Console agent to increase resiliency of Search & Restore. For instructions, refer to <<mount-volume-steps,mount the volume to reindex the catalog>>.
+* In NetApp Console local deployment, you must provide an ONTAP NFS volume to store the Indexed Catalog. For requirements and steps, refer to <<enable-the-indexed-catalog-in-netapp-console-local-deployment,Enable the Indexed Catalog in NetApp Console local deployment>>.
 
 === Legacy Search & Restore prerequisites (using Indexed Catalog v1)
 The following are the requirements for Search & Restore when using legacy indexing:
@@ -137,7 +138,7 @@ If you were already using NetApp Backup and Recovery with a Console agent you co
 
 * StorageGRID and ONTAP S3 requirements:
 +
-Depending on your configuration, there are 2 ways that Search & Restore is implemented:
+Depending on your configuration, there are two ways that Search & Restore is implemented:
 +
 ** If there are no cloud provider credentials in your account, then the Indexed Catalog information is stored on the Console agent. 
 +
@@ -196,11 +197,11 @@ NetApp Backup and Recovery does not provision a separate bucket when you use the
 
 The Indexed Catalog supports the following: 
 
-* Global search efficiency in less than 3 minutes
+* Global search efficiency in less than three minutes
 * Up to 5 billion files 
 * Up to 5000 volumes per cluster
 * Up to 100K snapshots per volume
-* Maximum time for baseline indexing is less than 7 days. The actual time will vary depending on your environment.
+* Maximum time for baseline indexing is less than seven days. The actual time will vary depending on your environment.
 
 //.Enabling the Indexed Catalog for a system
 
@@ -226,6 +227,8 @@ If you are using the legacy Indexed Catalog, the following occurs with systems:
 .Steps to enable indexing for a system:
 
 If Indexing has already been enabled for your system, go to the next section to restore your data.
+
+NOTE: These steps apply to NetApp Console with a Console agent. In NetApp Console local deployment, refer to <<enable-the-indexed-catalog-in-netapp-console-local-deployment,Enable the indexed catalog in NetApp Console local deployment>>.
 
 First, mount a separate volume to hold catalog files. This helps prevent data loss if the snapshot catalog files become too large. This is not required on every cluster; you can mount any one volume from any of the clusters in your environment. If you don't do this, indexing might not function correctly.
 
@@ -270,7 +273,82 @@ mount 10.192.24.17:/CATALOG_SCALE_234 /opt/application/netapp/cbs
 
 After all the services are provisioned and the Indexed Catalog has been activated, the system is shown as "Active".
 
-Depending on the size of the volumes in the system, and the number of backup files in all 3 backup locations, the initial indexing process could take up to an hour. After that it is transparently updated hourly with incremental changes to stay current.
+Depending on the size of the volumes in the system, and the number of backup files in all three backup locations, the initial indexing process could take up to an hour. After that it is transparently updated hourly with incremental changes to stay current.
+
+== Enable the indexed catalog in NetApp Console local deployment
+
+In NetApp Console local deployment, the indexed catalog is stored on an ONTAP NFS volume that you provide. You can't store the catalog on the local disk of the NetApp Console local deployment cluster. Providing the volume is a one-time task, and it's required for indexing to work.
+
+When you enable indexing for the first system, Backup and Recovery prompts you to select an ONTAP cluster, storage VM, volume, and NFS data LIF. NetApp Console local deployment mounts that volume over NFS and stores the catalog on it. All systems that have indexing enabled share the same volume.
+
+.Volume requirements
+
+* Select a new, empty volume and use it only for the indexed catalog. Don't select a volume that already contains other files. Mounting or unmounting such a volume fails after about 30 minutes. If it fails, try again.
+* The volume must be online and read/write, have a junction path, and have at least 20 GB of usable space. The snapshot reserve doesn't count toward the 20 GB. The volume can't be the storage VM root volume.
+* The storage VM must have an NFS data LIF that is up and reachable from the NetApp Console local deployment cluster.
+* The volume must allow NFS access from the NetApp Console local deployment cluster. NFS versions 4.0, 4.1, and 4.2 are supported.
+* As an estimate, 100 GB holds about 1 billion indexed files. Indexing Settings warns you when the volume is 80% used. To add space, grow the volume in ONTAP.
+
+.Recommended volume settings in ONTAP
+
+Create the volume in ONTAP System Manager (*Storage > Volumes > Add*) with these settings:
+
+[options="header",cols="30,70"]
+|===
+| Setting | Value
+
+| Size | At least 25 GB, so that 20 GB remains usable after the snapshot reserve. Alternatively, set the snapshot reserve to 0.
+| Type | Read/write
+| Space guarantee | None (thin provisioned)
+| Language | `c.utf_8`
+| Junction path | For example, `/<volume_name>`
+| Security style | UNIX
+| UNIX permissions | 755
+| UNIX user and group | 10001
+| Export policy | One rule for the NetApp Console local deployment node IP addresses or their subnet, with protocol NFS and `sys` for read-only, read/write, and superuser access. Assign the policy to the volume.
+| Root volume export policy | The export policy of the storage VM root volume must allow the same clients read access.
+|===
+
+TIP: To find the node IP addresses, run `kubectl get nodes -o wide` and use the `INTERNAL-IP` column.
+
+.Steps
+
+. Do one of the following:
++
+* If no systems have been indexed, on the Restore Dashboard under _Search & Restore_, select *Enable Indexing for systems*.
+* If at least one system has already been indexed, on the Restore Dashboard under _Search & Restore_, select *Indexing settings*.
+
+. When prompted, select the ONTAP cluster, storage VM, volume, and NFS data LIF for the indexed catalog.
+
+. Select *Enable indexing* for the system.
+
+.Result
+
+NetApp Console local deployment mounts the volume, which takes about seven to nine minutes. After the Indexed Catalog has been activated, the system is shown as "Active".
+
+.Things to know
+
+* Mounting a volume doesn't copy or migrate files. Existing catalog data isn't moved onto the volume, and catalog data isn't moved from one volume to another. To keep an existing catalog, copy the files onto the volume before you enable indexing. The copied files must be owned by user ID 10001, the non-root user that runs the catalog.
+* If you grow the volume in ONTAP, Backup and Recovery doesn't show the new size until you unmount and mount the volume again. The persistent volume doesn't grow on its own when the ONTAP volume grows.
+* You can unmount the volume later. Unmounting turns off indexing for all systems. The ONTAP volume and its data aren't deleted.
+
+CAUTION: Don't disable indexing. Disabling indexing might corrupt the catalog files.
+
+=== Unmount the catalog volume
+
+If you need to stop using the catalog volume, you can unmount it.
+
+.Steps
+
+. On the Restore Dashboard under _Search & Restore_, select *Indexing settings*.
+. Under *Index catalog storage*, select *Unmount catalog volume*.
+. Type `YES` to confirm.
+
+.Result
+
+Unmounting takes about three to five minutes. Indexing is turned off for all systems, and the catalog no longer uses the volume. Nothing is copied back from the volume, and the ONTAP volume and its data aren't deleted. To use indexing again, select *Enable indexing* and select a volume.
+
+You can't unmount the volume while a volume is being mounted, while indexing is being enabled, or while a re-index is running.
 
 == Restore volumes, folders, and files using Search & Restore
 

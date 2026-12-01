@@ -21,6 +21,8 @@ Configure your backup targets (Amazon Web Services (AWS) S3, ONTAP S3, S3-compat
 
 You can discover these targets automatically or manually add them.
 
+NOTE: NetApp Console local deployment doesn't support Google Cloud Storage as a backup target. The *GCP* option isn't available in Console local deployment.
+
 Provide credentials to access the storage account. NetApp Backup and Recovery uses these credentials to discover and verify access to your backup target buckets.
 
 .Before you begin
@@ -95,7 +97,7 @@ Manually add a bucket to an offsite backup target instead of having NetApp Backu
 *** *Compliance mode*: Select this option to enable compliance mode for the S3 Object Lock bucket. Compliance mode prevents any user, including the root user, from altering the retention settings or deleting objects until the retention period expires.
 ** *Versioning*: Select this option to enable versioning for the S3 bucket. Versioning enables you to keep multiple versions of objects in the bucket, which can be useful for backup and recovery purposes.
 ** *Tags*: Select tags for the S3 bucket. Tags are key-value pairs that can be used to organize and manage your S3 resources.
-** *Encryption*: Select the type of encryption for the S3 bucket. The options are either AWS S3-managed keys or AWS Key Management Service key. If you select AWS Key Management Service keys, you must provide the key ID.
+** *Encryption*: Select the type of encryption for the S3 bucket. The options are either AWS S3-managed keys or AWS Key Management Service keys. If you select AWS Key Management Service keys, you must provide the key ID.
 
 * For Azure: 
 ** *Subscription*: Select the name of the Azure subscription.

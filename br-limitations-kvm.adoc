@@ -15,13 +15,12 @@ summary: "Review unsupported actions, unsupported configurations, and troublesho
 [.lead]
 Review the current limitations for KVM workloads in NetApp Backup and Recovery.
 
-The following unsupported actions and configurations apply to KVM workloads in NetApp Backup and Recovery: 
+These unsupported actions and configurations apply to KVM workloads in NetApp Backup and Recovery. 
 
 == Unsupported actions
 
-The following actions are not supported:
+These actions aren't supported:
 
-* In the Backup and Recovery preview release for NetApp Console local deployment, backups to object storage are supported only for ONTAP S3 and StorageGRID destinations. Backup archiving is not supported in this preview release.
 * Clone, mount, or unmount VMs
 * Protect VMs stored on SAN
 * Protect applications
@@ -29,15 +28,20 @@ The following actions are not supported:
 
 == Unsupported configurations
 
-The following configurations are not supported:
+These configurations aren't supported:
 
 * Role-based access control (RBAC)
 * Disks directly attached to the KVM host
 * Disks spanned across multiple NFS mount points or shares
 * RAW disk format
 * Storage pool types other than NetFS (only NetFS is supported)
+* S3-compatible object storage
+
+== Object storage limitations in NetApp Console local deployment
+
+include::_include/ncl-object-storage-limitations.adoc[]
 
 == Troubleshooting notes
-Note the following when you use KVM workloads with NetApp Backup and Recovery.
+Keep these notes in mind when you use KVM workloads with NetApp Backup and Recovery.
 
 * Backups can fail if the QEMU Guest Agent is not running in a protected VM. To avoid this issue, ensure that the `qemu-guest-agent` daemon is running on the VM before you start the backup.

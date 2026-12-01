@@ -13,11 +13,15 @@ summary: "Review known limitations for NetApp Backup and Recovery with SQL Serve
 :imagesdir: ./media/
 
 [.lead]
-Review these limitations before using NetApp Backup and Recovery for SQL Server workloads.
+Review the object storage, clone, and SnapCenter migration limitations of NetApp Backup and Recovery for SQL Server workloads before you protect your data.
 
-== Backup and Recovery preview for NetApp Console local deployment limitation
- 
-In the Backup and Recovery preview release for NetApp Console local deployment, backups to object storage are supported only for ONTAP S3 and StorageGRID destinations. Backup archiving is not supported in this preview release.
+== Object storage limitations
+
+* S3-compatible object storage is not supported for SQL Server workloads.
+
+== Object storage limitations in NetApp Console local deployment
+
+include::_include/ncl-object-storage-limitations.adoc[]
 
 == Clone lifecycle support
 
@@ -25,9 +29,6 @@ In the Backup and Recovery preview release for NetApp Console local deployment, 
 * Bulk clone operations are not supported for on-demand clones.
 * Choosing I-groups is not supported.
 * Choosing QOS (maximum throughput) options is not supported.
-
-== Standard deployment mode only
-This NetApp Backup and Recovery version works only in standard deployment mode, not restricted or private modes. 
 
 == Windows cluster name restriction
 
