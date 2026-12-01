@@ -186,7 +186,7 @@ NOTE: Primary to object storage is also supported, not just from secondary stora
 
 === Where backups reside in object store locations
 
-Backup copies are stored in an object store that the NetApp Console creates in your cloud account. There's one object store per cluster or system, and the Console names the object store as follows: `netapp-backup-clusteruuid`. Don't delete this object store.
+Backup copies are stored in an object store that the NetApp Console creates in your cloud account. The Console names the object store as follows: `netapp-backup-clusteruuid`. Don't delete this object store.
 
 * In AWS, the NetApp Console enables the https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html[Amazon S3 Block Public Access feature^] on the S3 bucket.
 
