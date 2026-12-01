@@ -13,7 +13,7 @@ summary: "Review known limitations for NetApp Backup and Recovery with SQL Serve
 :imagesdir: ./media/
 
 [.lead]
-Review these limitations before using NetApp Backup and Recovery for SQL Server workloads.
+Review the object storage, clone, and SnapCenter migration limitations of NetApp Backup and Recovery for SQL Server workloads before you protect your data.
 
 == Object storage limitations
 

@@ -17,7 +17,7 @@ NetApp Backup and Recovery protects your ONTAP workloads with local snapshots, r
 
 A workload is a logical grouping of resources within a system that is managed as a single unit for protection, governance, detection, and recovery. In Backup and Recovery, a workload is the unit you protect. Its meaning depends on the data source: for Kubernetes a workload is an application, for VM environments it's a virtual machine, and for database environments it's a database.
 
-Support for Backup and Recovery is already built into all ONTAP systems, so there is no need for additional hardware or media gateways. This makes backup operations simple and cost effective. NetApp Console simplifies any backup strategy implementation, including the full spectrum of 3-2-1 backup variants, without needing multiple resource managers or specialized personnel.
+Support for Backup and Recovery is already built into all ONTAP systems, so you don't need additional hardware or media gateways. Built-in support keeps backup operations simple and cost effective. NetApp Console simplifies any backup strategy implementation, including the full spectrum of 3-2-1 backup variants, without needing multiple resource managers or specialized personnel.
 
 == What you can do with NetApp Backup and Recovery
 
@@ -40,7 +40,7 @@ Use NetApp Backup and Recovery to accomplish the following goals:
 ** Protect your VMware VMs and datastores with NetApp Backup and Recovery. 
 ** Back up VMware workloads to supported storage providers. 
 ** Restore VMware data from the cloud back to the on-premises vCenter. 
-** You can restore the VM to the exact same location from where the backup was taken or to an alternate location. 
+** Restore the VM to the same location where the backup was taken or to an alternate location. 
 ** Use NetApp Backup and Recovery without SnapCenter Plug-in for VMware vSphere. 
 ** Refer to link:br-use-vmware-protect-overview.html[Protect VMware workloads].
 
@@ -128,11 +128,11 @@ For all workloads, a backup license is only required for backup and restore oper
 You can choose from three licensing options:
 
 * *Bring Your Own License (BYOL)*:
-Purchase a term-based (1, 2, or 3 years) and capacity-based (in 1-TiB increments) license from NetApp. Enter the provided serial number in the NetApp Console to activate. The license covers all source systems in your organization. Renewal is required when the term or capacity limit is reached.
+Purchase a term-based (one, two, or three years) and capacity-based (in 1-TiB increments) license from NetApp. Enter the provided serial number in the NetApp Console to activate. The license covers all source systems in your organization. Renewal is required when the term or capacity limit is reached.
 * *Pay As You Go (PAYGO)*:
 Subscribe through your cloud provider's marketplace and pay per GiB of backed-up data, billed monthly. No upfront payment is required. A 30-day free trial is available when you first sign up. For more information, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html#use-a-netapp-backup-and-recovery-paygo-subscription[use a NetApp Backup and Recovery PAYGO subscription].
 * *Term-based Contract*:
-Available through AWS and Azure marketplaces for 6 months or yearly increments. Two annual contracts are available:
+Available through AWS and Azure marketplaces for six months or yearly increments. Two annual contracts are available:
 ** *Cloud Backup*: Backs up Cloud Volumes ONTAP and on-premises ONTAP data.  
 ** *CVO Professional*: Bundles Cloud Volumes ONTAP and NetApp Backup and Recovery, with unlimited backups for Cloud Volumes ONTAP volumes (backup capacity is not counted against the license).  
 *** With the CVO Professional plan, there are two types of charges:
@@ -172,7 +172,7 @@ NetApp Backup and Recovery protects the following types of workloads:
 * Google Cloud Storage (ONTAP Volumes and Kubernetes workloads only)
 * StorageGRID
 * ONTAP S3
-* S3 compatible storage (ONTAP Volumes workloads only)
+* S3-compatible storage (ONTAP Volumes workloads only)
 
 == How NetApp Backup and Recovery works
 

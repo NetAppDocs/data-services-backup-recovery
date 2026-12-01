@@ -123,7 +123,7 @@ The following ONTAP cluster networking requirements are needed:
 * The cluster requires an inbound HTTPS connection from the Console agent to the cluster management LIF.
 * An intercluster LIF is required on each ONTAP node that hosts the volumes you want to back up. These intercluster LIFs must be able to access the object store.
 +
-The cluster initiates an outbound HTTPS connection over port 443 from the intercluster LIFs to Amazon S3 storage for backup and restore operations. ONTAP reads and writes data to and from object storage -- the object storage never initiates, it just responds.
+The cluster initiates an outbound HTTPS connection over port 443 from the intercluster LIFs to Amazon S3 storage for backup and restore operations. ONTAP reads and writes data to and from object storage -- the object storage never initiates a connection and only responds.
 * The intercluster LIFs must be associated with the _IPspace_ that ONTAP should use to connect to object storage. https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html[Learn more about IPspaces^].
 +
 When you set up NetApp Backup and Recovery, you are prompted for the IPspace to use. You should choose the IPspace that these LIFs are associated with. That might be the "Default" IPspace or a custom IPspace that you created.
@@ -304,7 +304,7 @@ In the activation wizard, select the IPspace of the intercluster LIFs, enable *P
 +
 If you're using port 80 (HTTP) for communication to the private endpoint, you don't need to do anything else. You can enable NetApp Backup and Recovery on the cluster now.
 +
-If you're using port 443 (HTTPS) for communication to the private endpoint, you must copy the certificate from the VPC S3 endpoint and add it to your ONTAP cluster, as shown in the next 4 steps.
+If you're using port 443 (HTTPS) for communication to the private endpoint, you must copy the certificate from the VPC S3 endpoint and add it to your ONTAP cluster, as shown in the next four steps.
 +
 . Obtain the DNS name of the endpoint from the AWS Console.
 

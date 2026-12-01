@@ -26,7 +26,7 @@ Choose which of the two connection methods you will use when configuring backups
 * *Public connection* - Directly connect the ONTAP system to Azure Blob storage using a public Azure endpoint.
 * *Private connection* - Use a VPN or ExpressRoute and route traffic through a VNet Private Endpoint that uses a private IP address.
 
-Optionally, you can connect to a secondary ONTAP system for replicated volumes using the public or private connection as well.
+Optionally, connect to a secondary ONTAP system for replicated volumes using the public or private connection.
 
 The following diagram shows the *public connection* method and the connections that you need to prepare between the components. You can use a Console agent that you've installed on your premises, or a Console agent that you've deployed in the Azure VNet.
 
@@ -203,7 +203,7 @@ ONTAP reads and writes data to and from object storage. The object storage never
 * An intercluster LIF is required on each ONTAP node that hosts the volumes you want to back up. The LIF must be associated with the _IPspace_ that ONTAP should use to connect to object storage. https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html[Learn more about IPspaces^].
 +
 When you set up NetApp Backup and Recovery, you are prompted for the IPspace to use. You should choose the IPspace that each LIF is associated with. That might be the "Default" IPspace or a custom IPspace that you created.
-* The nodes' and intercluster LIFs are able to access the object store.
+* The nodes and intercluster LIFs can access the object store.
 * DNS servers have been configured for the storage VM where the volumes are located. See how to https://docs.netapp.com/us-en/ontap/networking/configure_dns_services_auto.html[configure DNS services for the SVM^].
 * If you are using a different IPspace than the Default, then you might need to create a static route to get access to the object storage.
 * Update firewall rules, if necessary, to allow NetApp Backup and Recovery service connections from ONTAP to object storage through port 443 and name resolution traffic from the storage VM to the DNS server over port 53 (TCP/UDP).

@@ -97,7 +97,7 @@ Manually add a bucket to an offsite backup target instead of having NetApp Backu
 *** *Compliance mode*: Select this option to enable compliance mode for the S3 Object Lock bucket. Compliance mode prevents any user, including the root user, from altering the retention settings or deleting objects until the retention period expires.
 ** *Versioning*: Select this option to enable versioning for the S3 bucket. Versioning enables you to keep multiple versions of objects in the bucket, which can be useful for backup and recovery purposes.
 ** *Tags*: Select tags for the S3 bucket. Tags are key-value pairs that can be used to organize and manage your S3 resources.
-** *Encryption*: Select the type of encryption for the S3 bucket. The options are either AWS S3-managed keys or AWS Key Management Service key. If you select AWS Key Management Service keys, you must provide the key ID.
+** *Encryption*: Select the type of encryption for the S3 bucket. The options are either AWS S3-managed keys or AWS Key Management Service keys. If you select AWS Key Management Service keys, you must provide the key ID.
 
 * For Azure: 
 ** *Subscription*: Select the name of the Azure subscription.

@@ -154,7 +154,7 @@ For the latest information about supported versions, see the https://imt.netapp.
 
 | SnapCenter Server version | SnapCenter Server version 5.0 or later is required to import your existing data from SnapCenter into NetApp Backup and Recovery.
 
-NOTE: If you already have SnapCenter, first check to be sure you've met the prerequisites before importing from SnapCenter. See link:concept-start-prereq-snapcenter-import.html[Prerequisites for importing resources from SnapCenter].
+NOTE: If you already have SnapCenter, confirm that you meet the prerequisites before importing from SnapCenter. See link:concept-start-prereq-snapcenter-import.html[Prerequisites for importing resources from SnapCenter].
 
 | Minimum RAM for the plug-in on the SQL Server host
 | 1 GB

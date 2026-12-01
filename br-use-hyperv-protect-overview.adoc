@@ -5,7 +5,7 @@ keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, 
 summary: "Back up Hyper-V virtual machines from on-premises ONTAP systems to primary and secondary storage and restore them to protect your data." 
 ---
 
-= Protect Hyper-V workloads with NetApp Backup and Recovery 
+= Learn about Hyper-V workload protection in NetApp Backup and Recovery
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -15,7 +15,7 @@ summary: "Back up Hyper-V virtual machines from on-premises ONTAP systems to pri
 [.lead]
 Use NetApp Backup and Recovery to back up and restore standalone Hyper-V VMs, failover cluster instances, and SCVMM-provisioned VMs hosted on a CIFS share.
 
-Use NetApp Backup and Recovery to implement a 3-2-1 protection strategy, with 3 copies of your source data on 2 different storage systems and 1 copy in the cloud. The benefits of the 3-2-1 approach include:
+Use NetApp Backup and Recovery to implement a 3-2-1 protection strategy, with three copies of your source data on two different storage systems and one copy in the cloud. The benefits of the 3-2-1 approach include:
 
 * Multiple data copies protect against internal and external cybersecurity threats.
 * Multiple media types maintain failover viability if one media type fails physically or logically.
