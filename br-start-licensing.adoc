@@ -112,9 +112,21 @@ Use these links to subscribe to a PAYGO contract for NetApp Backup and Recovery 
 * Google Cloud: https://console.cloud.google.com/marketplace/details/netapp-cloudmanager/cloud-manager?supportedpurview=project[Go to the Marketplace offering for NetApp Intelligent Services for pricing details^].
 
 == Exceeding license capacity
-Exceeding your licensed capacity for protection to object storage triggers PAYGO rates. Without a PAYGO subscription, you cannot create new backups to object storage, though you can still restore existing backups without a service guarantee. Local snapshots and replication to ONTAP secondary storage aren't affected. Renew your license before it expires because an expired license prevents new backups to object storage and disrupts service.
+Exceeding your licensed capacity for protection to object storage triggers PAYGO rates. What happens next depends on your license type:
+
+* *BYOL with a PAYGO subscription*: Backup and restore operations continue without disruption. Capacity beyond your BYOL license is charged through your PAYGO subscription. For example, if you have a 10 TiB BYOL license, all capacity beyond 10 TiB is charged at PAYGO rates.
+* *BYOL without a PAYGO subscription*: You can't create new backups to object storage, though you can still restore existing backups without a service guarantee.
+* *PAYGO subscription*: There is no licensed capacity to exceed. You are charged hourly for the data that you back up to object storage.
+
+Local snapshots and replication to ONTAP secondary storage aren't affected. Renew your license before it expires because an expired license prevents new backups to object storage and disrupts service.
 
 == What happens when your license expires
+// GH issue #127: Needs PM/engineering input before documenting what happens when an annual contract (private offer) expires or its committed capacity is exceeded (default to PAYGO rates? service disruption? mix with BYOL capacity?).
+When your BYOL license expires, what happens depends on whether you also have a PAYGO subscription:
+
+* *With a PAYGO subscription*: Protection to object storage continues with no disruption of service, and the capacity you protect is charged at PAYGO rates.
+* *Without a PAYGO subscription*: Service is disrupted. Refer to the following list for what continues to work and what stops.
+
 When your Backup and Recovery license expires:
 
 * Backups from existing backup policies and restores continue to work.
