@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: whats-new.html
 keywords: what's new, features, new, release notes, bugs, limitations, known issues, enhancements, fixes, backup, restore, NetApp Backup and Recovery, protection, sql server, workloads, volumes, snapshots
-summary: Learn what's new in NetApp Backup and Recovery.
+summary: "Review new features, enhancements, and fixes by release date for NetApp Backup and Recovery."
 ---
 = What's new in NetApp Backup and Recovery
 :hardbreaks:
@@ -13,6 +13,12 @@ summary: Learn what's new in NetApp Backup and Recovery.
 
 [.lead]
 Learn about new features, enhancements, and fixes in NetApp Backup and Recovery.
+
+== 01 December 2026
+
+This NetApp Backup and Recovery release includes the following updates.
+
+include::_whatsnew/2026-12-01.adoc[]
 
 == 23 November 2026
 

@@ -15,13 +15,9 @@ summary: "Back up on-premises ONTAP volume data to Google Cloud Storage with Net
 [.lead]
 Back up volume data from your on-premises ONTAP systems to Google Cloud Storage and to a secondary storage system by using NetApp Backup and Recovery. Prepare your environment, and then activate backups.
 
+NOTE: NetApp Console local deployment doesn't support Google Cloud Storage as a backup target. The steps on this page apply only to NetApp Console.
+
 NOTE: "On-premises ONTAP systems" include FAS, AFF, and ONTAP Select systems.
-
-
-NOTE: To switch to and from NetApp Backup and Recovery workloads, refer to link:br-start-switch-ui.html[Switch to different NetApp Backup and Recovery workloads].
-
-
-
 
 
 == Identify the connection method
@@ -74,7 +70,7 @@ Follow the Google instructions for setting up these Private access options. Make
 
 === Verify or add permissions to the Console agent
 
-To use the NetApp Backup and Recovery "Search & Restore" functionality, you need to have specific permissions in the role for the Console agent so that it can access the Google Cloud BigQuery service. Review the permissions below, and follow the steps if you need to modify the policy.
+To use the NetApp Backup and Recovery "Search & Restore" functionality, you need specific permissions in the role for the Console agent so that it can access the Google Cloud BigQuery service. Review the permissions below, and follow the steps if you need to modify the policy.
 
 .Steps
 
@@ -111,7 +107,7 @@ bigquery.tables.create
 ** For NetApp Backup and Recovery PAYGO licensing, you'll need a subscription to the https://console.cloud.google.com/marketplace/details/netapp-cloudmanager/cloud-manager?supportedpurview=project[NetApp Console offering from the Google Marketplace^]. Billing for NetApp Backup and Recovery is done through this subscription.
 ** For NetApp Backup and Recovery BYOL licensing, you'll need the serial number from NetApp that enables you to use the service for the duration and capacity of the license. link:br-start-licensing.html[Learn how to manage your BYOL licenses].
 
-* You need to have a Google subscription for the object storage space where your backups will be located.
+* You need a Google subscription for the object storage space where your backups will be located.
 
 *Supported regions* 
 
@@ -136,7 +132,7 @@ You must configure the following requirements on the system that connects to obj
 * For a fan-out backup architecture, configure the following settings on the _primary_ system. 
 * For a cascaded backup architecture, configure the following settings on the _secondary_ system.
 
-The following ONTAP cluster networking requirements are needed: 
+The ONTAP cluster must meet the following networking requirements: 
 
 * The ONTAP cluster initiates an HTTPS connection over port 443 from the intercluster LIF to Google Cloud Storage for backup and restore operations.
 +
@@ -146,7 +142,7 @@ ONTAP reads and writes data to and from object storage. The object storage never
 
 * An intercluster LIF is required on each ONTAP node that hosts the volumes you want to back up. The LIF must be associated with the _IPspace_ that ONTAP should use to connect to object storage. https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html[Learn more about IPspaces^].
 +
-When you set up NetApp Backup and Recovery, you are prompted for the IPspace to use. You should choose the IPspace that each LIF is associated with. That might be the "Default" IPspace or a custom IPspace that you created.
+When you set up NetApp Backup and Recovery, you are prompted for the IPspace to use. Choose the IPspace that each LIF is associated with. That might be the "Default" IPspace or a custom IPspace that you created.
 * The nodes' intercluster LIFs can access the object store.
 * DNS servers have been configured for the storage VM where the volumes are located. See how to https://docs.netapp.com/us-en/ontap/networking/configure_dns_services_auto.html[configure DNS services for the SVM^].
 +

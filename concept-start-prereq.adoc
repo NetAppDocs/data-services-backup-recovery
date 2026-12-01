@@ -63,7 +63,6 @@ Refer to https://docs.netapp.com/us-en/console-setup-admin/reference-iam-backup-
 To prepare to use NetApp Backup and Recovery on NetApp Console local deployment, you must:
 
 * Complete initial NetApp Console local deployment setup
-* Sign up for preview enrollment
 * Add at least one storage system
 * Enable Backup and Recovery
 * Grant access to resources for users
@@ -77,13 +76,10 @@ Complete the initial setup for NetApp Console local deployment if you haven't al
 
 https://docs.netapp.com/us-en/console-local/task-quick-start-console-setup.html[Getting started with NetApp Console local deployment^]
 
-==== Sign up for NetApp Backup and Recovery preview enrollment
-Sign up for NetApp Backup and Recovery preview on NetApp Console local deployment:
-
-https://forms.cloud.microsoft/pages/responsepage.aspx?id=oBEJS5uSFUeUS8A3RRZbOmNJwiQYiM5EhCH6-tDLH1hUMzBMVUY4Vk5DNDlRRzlKV1dORUlKQkUwNS4u&route=shorturl[Fill out the preview enrollment form^]
-
 ==== Add a storage system
 Before you can protect workloads in Backup and Recovery, you need to add an ONTAP storage system to the Console. 
+
+NOTE: NetApp Console local deployment supports only on-premises ONTAP systems (FAS, AFF, and ONTAP Select). Cloud Volumes ONTAP, Amazon FSx for NetApp ONTAP, and Google Cloud NetApp Volumes systems aren't supported.
 
 https://docs.netapp.com/us-en/console-local/task-add-systems.html[Add storage in NetApp Console local deployment^]
 
@@ -102,6 +98,8 @@ Refer to https://docs.netapp.com/us-en/console-setup-admin/reference-iam-backup-
 == Requirements for backups to object storage
 
 To use object storage as backup targets, you need an account with AWS S3, Google Cloud Storage, Azure Blob storage, StorageGRID, or ONTAP and the appropriate access permissions configured.
+
+NOTE: NetApp Console local deployment doesn't support Google Cloud Storage as a backup target.
 
 == Requirements for protecting ONTAP volume workloads
 To use NetApp Backup and Recovery for ONTAP volume workloads, you need the following prerequisites.
@@ -156,7 +154,7 @@ For the latest information about supported versions, see the https://imt.netapp.
 
 | SnapCenter Server version | SnapCenter Server version 5.0 or later is required to import your existing data from SnapCenter into NetApp Backup and Recovery.
 
-NOTE: If you already have SnapCenter, first check to be sure you've met the prerequisites before importing from SnapCenter. See link:concept-start-prereq-snapcenter-import.html[Prerequisites for importing resources from SnapCenter].
+NOTE: If you already have SnapCenter, confirm that you meet the prerequisites before importing from SnapCenter. See link:concept-start-prereq-snapcenter-import.html[Prerequisites for importing resources from SnapCenter].
 
 | Minimum RAM for the plug-in on the SQL Server host
 | 1 GB

@@ -41,6 +41,8 @@ sidebar:
           url: /br-limitations-kvm.html
         - title: Known limitations for Oracle Database workloads
           url: /br-limitations-oracle.html
+        - title: Known limitations for Kubernetes workloads
+          url: /br-limitations-kubernetes.html
     - title: Get started
       entries:
         - title: Learn about NetApp Backup and Recovery
