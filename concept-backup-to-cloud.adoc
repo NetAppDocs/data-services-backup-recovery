@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: concept-backup-to-cloud.html
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery
-summary: Learn how NetApp Backup and Recovery protects ONTAP workloads, including volumes, databases, virtual machines, and Kubernetes applications, with supported targets, licensing, and costs.
+summary: "Learn how NetApp Backup and Recovery protects ONTAP volumes, databases, virtual machines, and Kubernetes applications, including supported targets, licensing, and costs."
 ---
 
 = Learn about NetApp Backup and Recovery
@@ -21,7 +21,7 @@ Support for Backup and Recovery is already built into all ONTAP systems, so you 
 
 == What you can do with NetApp Backup and Recovery
 
-Use NetApp Backup and Recovery to accomplish the following goals:
+Use NetApp Backup and Recovery to protect and recover these workloads:
 
 * *ONTAP volume workloads*: 
 **  Create local snapshots, replicate to secondary storage, and back up ONTAP volumes from on-premises ONTAP or Cloud Volumes ONTAP systems to object storage in your public or private cloud account. 
@@ -147,7 +147,7 @@ link:br-start-licensing.html[Learn how to set up licenses].
 
 .Supported workloads
 
-NetApp Backup and Recovery protects the following types of workloads:
+NetApp Backup and Recovery protects these types of workloads:
 
 * ONTAP volumes 
 * Microsoft SQL Server instances and databases stored on physical disk and VMware Virtual Machine Disk (VMDK) over VMFS or NFS
@@ -208,8 +208,8 @@ If you have multiple Console agents in the same NetApp Console organization, eac
 
 == Terms for NetApp Backup and Recovery
 
-You might benefit by understanding some terminology related to protection.
+Understanding these terms helps you protect your workloads.
 
 * *Protection*: Protection in NetApp Backup and Recovery means ensuring that snapshots and immutable backups occur on a regular basis to a different security domain using protection policies.
 
-* *Workload*: A workload in NetApp Backup and Recovery can include ONTAP volumes, Microsoft SQL Server instances and databases; VMware VMs and datastores; or Kubernetes clusters and applications.
+* *Workload*: A workload in NetApp Backup and Recovery can include ONTAP volumes; Microsoft SQL Server instances and databases; VMware VMs and datastores; or Kubernetes clusters and applications.

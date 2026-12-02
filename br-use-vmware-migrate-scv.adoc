@@ -34,9 +34,9 @@ When you manage the imported vCenter, NetApp Backup and Recovery does the follow
 
 == Before you begin
 
-Review the following requirements and limitations before you migrate.
+Review the requirements and limitations before you migrate.
 
-.Requirements
+.Before you begin
 
 * Add the primary storage system, and the secondary storage system if you use one, to NetApp Console or NetApp Console local deployment. This allows NetApp Backup and Recovery to discover the datastores and VMs in the vCenter. Refer to link:concept-start-prereq-snapcenter-import.html[Prerequisites for importing resources from SnapCenter].
 * Enable SSH on the SnapCenter Plug-in virtual appliance, and verify that you can connect to it.
