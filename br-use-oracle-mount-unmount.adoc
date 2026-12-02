@@ -32,7 +32,7 @@ A list of recovery points for that database appears.
 . Choose a recovery point from the list and select the Actions icon image:../media/icon-action.png[Actions option] > *Mount*.
 . In the dialog that appears, do the following:
 .. Choose the host that should mount the recovery point from the list.
-.. Select which location Backup and Recovery should use to mount the recovery point. For the preview release, mounting from the object store is not supported.
+.. Select which location Backup and Recovery should use to mount the recovery point. Mounting from the object store is not supported.
 +
 The mount path that Backup and Recovery should use is displayed.
 . Select *Mount*.
