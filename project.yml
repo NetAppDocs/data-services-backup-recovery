@@ -149,6 +149,8 @@ sidebar:
               url: /br-use-vmware-protect-overview.html
             - title: Discover VMware workloads
               url: /br-use-vmware-discovery.html
+            - title: Migrate from the SnapCenter Plug-in for VMware
+              url: /br-use-vmware-migrate-scv.html
             - title: Manage VMware protection groups
               url: /br-use-vmware-protection-groups.html
             - title: Manage VMware backup policies
