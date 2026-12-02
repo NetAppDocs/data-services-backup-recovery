@@ -20,3 +20,8 @@ In this release, NetApp Backup and Recovery introduces the following enhancement
 * *GA support for air-gapped resources*: If running NetApp Backup and Recovery in NetApp Console local deployment, you can discover, protect, and restore air-gapped Kubernetes resources. This feature is no longer in preview and is now generally available for this release.
 
 For details about protecting Kubernetes workloads, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html[Learn about protecting Kubernetes workloads with NetApp Backup and Recovery^].
+
+=== Oracle Database workloads supported in General Availability (GA)
+Oracle Database workload support is no longer in Preview status, and is now generally available (GA) in NetApp Backup and Recovery.
+
+For details about protecting Oracle Database workloads, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-oracle-protect-overview.html[Learn about protecting Oracle Database workloads with NetApp Backup and Recovery^].

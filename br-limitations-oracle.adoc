@@ -15,7 +15,7 @@ summary: "Review limitations and unsupported actions for Oracle Database workloa
 [.lead]
 Review the current limitations and unsupported actions for Oracle Database workloads in NetApp Backup and Recovery.
 
-The following actions are not supported for Oracle Database workloads in the preview release of NetApp Backup and Recovery: 
+The following actions are not supported for Oracle Database workloads in NetApp Backup and Recovery:
 
 * After you perform an incomplete recovery by restoring a database to a specific point in time or SCN, if you later need to restore to a point before that recovery, you must also select *Control files* in the restore destination settings. Without restoring the control file, the database cannot be restored to a point earlier than the previous incomplete recovery. 
 * Offline backups
