@@ -55,7 +55,7 @@ Use NetApp Backup and Recovery to accomplish the following goals:
 ** Use protection groups to manage backup tasks
 ** Refer to link:br-use-hyperv-protect-overview.html[Protect Hyper-V workloads].
 
-* *Oracle Database workloads (Preview)*:
+* *Oracle Database workloads*:
 ** Back up and restore databases and logs
 ** Use protection groups to manage backup tasks
 ** Create policies to manage database and log backups
@@ -154,7 +154,7 @@ NetApp Backup and Recovery protects the following types of workloads:
 * VMware VMs and datastores
 * KVM workloads
 * Hyper-V workloads
-* Oracle Database workloads (Preview)
+* Oracle Database workloads
 * Kubernetes workloads
 
 .Supported systems
