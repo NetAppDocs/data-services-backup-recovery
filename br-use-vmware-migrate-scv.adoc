@@ -22,6 +22,29 @@ The migration has two parts. First, you import the vCenter and the SnapCenter Pl
 
 This procedure applies to both NetApp Console and NetApp Console local deployment. Differences between the two are noted in the steps.
 
+== NetApp Console vs. Console local deployment
+
+The import and manage sequence is the same for both deployment modes, with the following differences:
+
+[cols="25,37,38",options="header"]
+|===
+| Topic
+| NetApp Console
+| NetApp Console local deployment
+
+| Where NetApp Backup and Recovery runs
+| On a Console agent and separate service containers.
+| On a single appliance. The virtualization services run together on that appliance.
+
+| Console agent selection
+| You select a Console agent on the import page. The *Inventory* page shows an *Agents* column.
+| There is no *Agents* field and no *Agents* column. The appliance that you are signed in to connects to the SnapCenter Plug-in directly.
+
+| Network connectivity
+| The Console agent must be able to reach the SnapCenter Plug-in and the vCenter.
+| The NetApp Console local deployment appliance must be able to reach the SnapCenter Plug-in and the vCenter.
+|===
+
 == What migrates
 
 When you manage the imported vCenter, NetApp Backup and Recovery does the following:
@@ -38,12 +61,12 @@ Review the requirements and limitations before you migrate.
 
 .Before you begin
 
-* Add the primary storage system, and the secondary storage system if you use one, to NetApp Console or NetApp Console local deployment. This allows NetApp Backup and Recovery to discover the datastores and VMs in the vCenter. Refer to link:concept-start-prereq-snapcenter-import.html[Prerequisites for importing resources from SnapCenter].
+* Add the primary storage system, and the secondary storage system if you use one, to NetApp Console or NetApp Console local deployment. This allows NetApp Backup and Recovery to discover the datastores and VMs in the vCenter. If you import immediately after adding a storage system, the import can fail. Wait a few minutes before you import. Refer to link:concept-start-prereq-snapcenter-import.html[Prerequisites for importing resources from SnapCenter].
 * Enable SSH on the SnapCenter Plug-in virtual appliance, and verify that you can connect to it.
 * Have the following information available:
-** The IP address and port number of the SnapCenter Plug-in for VMware vSphere
+** The IP address and port number of the SnapCenter Plug-in for VMware vSphere. The default port is 8144 unless your deployment uses a different port.
 ** The user name and password that you created when you deployed the OVA
-** The SSH password for the root user of the plug-in
+** The SSH password for the root user of the plug-in, if root SSH is enabled
 ** The vCenter FQDN or IP address, port number, user name, and password
 * Make sure every resource group that you want to migrate has a policy. Migration is blocked for a resource group that has no policy.
 * If you use NetApp Console local deployment, make sure that the NetApp Console local deployment cluster can reach the SnapCenter Plug-in and the vCenter over the network. NetApp Console local deployment doesn't use a Console agent.
@@ -52,6 +75,7 @@ Review the requirements and limitations before you migrate.
 .Limitations
 
 * You can migrate only one SnapCenter Plug-in at a time. If a migration is already in progress, NetApp Backup and Recovery displays a message.
+* NetApp Backup and Recovery discovers VMware vCenter, but it doesn't discover vVols or VMs on vVols.
 * Folders and tags in resource groups aren't migrated.
 * Pre-scripts and post-scripts aren't migrated.
 * Migrating storage systems isn't supported.
@@ -97,11 +121,15 @@ Manage the imported vCenter to migrate its resource groups, policies, and snapsh
 . Select the imported vCenter that has the "Unmanaged" status.
 . Select the Actions icon image:../media/icon-action.png[Actions option] > *View details*.
 . From the workload page, select the Actions icon image:../media/icon-action.png[Actions option] > *Manage* to open the *Manage vCenter* page.
++
+NOTE: If you continue, SnapCenter Plug-in schedules for this vCenter stop, and NetApp Backup and Recovery manages the vCenter from now on.
 . Select the *Do you want to continue with the migration?* check box, and then select *Manage*.
 
 .Result
 
-NetApp Backup and Recovery migrates the vCenter. When the migration completes, the *Inventory* page shows the vCenter with a "Managed" status, and the migrated resources appear in the inventory.
+NetApp Backup and Recovery starts a migration job for the vCenter. When the migration completes, the *Inventory* page shows the vCenter with a "Managed" status, and the migrated resources appear in the inventory. After the migration, scheduled backups from the SnapCenter Plug-in no longer run, and NetApp Backup and Recovery manages the vCenter.
+
+NOTE: If the *Manage* operation fails because the SnapCenter Plug-in credential is missing, import the SnapCenter Plug-in again, and then manage the vCenter.
 
 == Review the migrated policies and protection groups
 
