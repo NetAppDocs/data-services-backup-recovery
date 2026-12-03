@@ -42,7 +42,7 @@ The import and manage sequence is the same for both deployment modes, with the f
 
 | Network connectivity
 | The Console agent must be able to reach the SnapCenter Plug-in and the vCenter.
-| The NetApp Console local deployment appliance must be able to reach the SnapCenter Plug-in and the vCenter.
+| The NetApp Console local deployment instance must be able to reach the SnapCenter Plug-in and the vCenter.
 |===
 
 == What migrates
