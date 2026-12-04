@@ -42,7 +42,7 @@ The import and manage sequence is the same for both deployment modes, with the f
 
 | Network connectivity
 | The Console agent must be able to reach the SnapCenter Plug-in and the vCenter.
-| The NetApp Console local deployment instance must be able to reach the SnapCenter Plug-in and the vCenter.
+| The NetApp Console local deployment appliance must be able to reach the SnapCenter Plug-in and the vCenter.
 |===
 
 == What migrates
@@ -59,17 +59,15 @@ When you manage the imported vCenter, NetApp Backup and Recovery does the follow
 
 Review the requirements and limitations before you migrate.
 
-.Before you begin
-
 * Add the primary storage system, and the secondary storage system if you use one, to NetApp Console or NetApp Console local deployment. This allows NetApp Backup and Recovery to discover the datastores and VMs in the vCenter. If you import immediately after adding a storage system, the import can fail. Wait a few minutes before you import. Refer to link:concept-start-prereq-snapcenter-import.html[Prerequisites for importing resources from SnapCenter].
 * Enable SSH on the SnapCenter Plug-in virtual appliance, and verify that you can connect to it.
 * Have the following information available:
 ** The IP address and port number of the SnapCenter Plug-in for VMware vSphere. The default port is 8144 unless your deployment uses a different port.
 ** The user name and password that you created when you deployed the OVA
-** The SSH password for the root user of the plug-in, if root SSH is enabled
+** The SSH password for the root user of the plug-in
 ** The vCenter FQDN or IP address, port number, user name, and password
 * Make sure every resource group that you want to migrate has a policy. Migration is blocked for a resource group that has no policy.
-* If you use NetApp Console local deployment, make sure that the NetApp Console local deployment cluster can reach the SnapCenter Plug-in and the vCenter over the network. NetApp Console local deployment doesn't use a Console agent.
+* If you use NetApp Console local deployment, make sure that the NetApp Console local deployment appliance can reach the SnapCenter Plug-in and the vCenter over the network. NetApp Console local deployment doesn't use a Console agent.
 * You don't need to upgrade the SnapCenter Plug-in before you migrate.
 
 .Limitations
