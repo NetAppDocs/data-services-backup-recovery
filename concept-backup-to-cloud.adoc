@@ -139,6 +139,9 @@ Available through AWS and Azure marketplaces for six months or yearly increments
 **** *Resource charges*: Based on storage usage. For more information, refer to https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-licensing.html#packages[licensing for Cloud Volumes ONTAP].
 **** *Service charges*: Fees for NetApp Backup and Recovery. However, if the source volume is in a storage system using the CVO Professional plan, NetApp Backup and Recovery is provided free of charge.
 
+[NOTE]
+Cloud Volumes ONTAP supports a link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html#subscribe-to-the-standalone-cloud-volumes-ontap-offering-in-aws-marketplace[standalone listing] in the AWS Marketplace. With this license, you can subscribe as PAYGO or for a fixed term of six or twelve months. For more information, see link:br-start-licensing.html[Set up Licensing].
+
 When you use Google Cloud Platform, request a private offer from NetApp and select your plan during activation in the Google Cloud Marketplace.
 
 link:br-start-licensing.html[Learn how to set up licenses].
