@@ -42,7 +42,10 @@ You can choose your own customer-managed keys for data encryption in the activat
 
 For NetApp Backup and Recovery PAYGO licensing, a Console subscription is available in the AWS Marketplace that enables deployments of Cloud Volumes ONTAP and NetApp Backup and Recovery. You need to https://aws.amazon.com/marketplace/pp/prodview-oorxakq6lq7m4?sr=0-8&ref_=beagle&applicationId=AWSMPContessa[subscribe to this NetApp Console subscription^] before you enable NetApp Backup and Recovery. Billing for NetApp Backup and Recovery is done through this subscription.
 
-For an annual contract that enables you to back up both Cloud Volumes ONTAP data and on-premises ONTAP data, you need to subscribe from the https://aws.amazon.com/marketplace/pp/prodview-q7dg6zwszplri[AWS Marketplace page^] and then https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html[associate the subscription with your AWS credentials^].
+NetApp offers two AWS Marketplace deployment options where you can backup Cloud Volumes ONTAP data and on-premises data:
+* If you deploy Cloud Volumes ONTAP through the link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html[standalone listing in the AWS Marketplace], you can separately use that license for the subscription. You must convert the standalone license to the Essentials plan from the Professional plan to use both licenses. You must convert the standalone license to the Essentials plan from the Professional plan to use both licenses. 
+* If you use the link:https://aws.amazon.com/marketplace/pp/prodview-q7dg6zwszplri[NetApp Intelligent Services listing^], subscribe through that listing then https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html[associate the subscription with your AWS credentials^].
+
 
 For an annual contract that enables you to bundle Cloud Volumes ONTAP and NetApp Backup and Recovery, you must set up the annual contract when you create a Cloud Volumes ONTAP system. This option doesn't enable you to back up on-premises data.
 

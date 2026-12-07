@@ -71,8 +71,8 @@ Note the following about annual marketplace contract options:
 * Annual contracts are available as private offers in each marketplace.
 * Annual contracts enable you to back up both Cloud Volumes ONTAP data and on-premises ONTAP data.
 * You can sign up for an annual contract from the marketplace page. Set up your subscription from the Marketplace page and then associate the subscription with your https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html[AWS^], https://docs.netapp.com/us-en/console-setup-admin/task-adding-azure-accounts.html#subscribe[Azure^], or GCP credentials.
-** If you deploy Cloud Volumes ONTAP through the link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html[standalone listing in the AWS Marketplace], you can separately use that license for the subscription. You must convert the standalone license to the Essentials plan from the Professional plan to use both licenses. 
-+ 
+** If you deploy Cloud Volumes ONTAP through the link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html[standalone listing in the AWS Marketplace], you can separately use that license for the subscription. You must convert the standalone license from the Professional plan to the Essentials plan.
++
 If you don't use the standalone listing, you must also pay for your Cloud Volumes ONTAP systems using this annual contract subscription. Without the standalone listing, you can assign only one active subscription to your AWS credentials in the Console.
 * If you purchase a "CVO Professional" plan, it includes unlimited backups for the licensed Cloud Volumes ONTAP system, and those backups don't count toward the licensed capacity. This plan doesn't support backups of on-premises ONTAP data or Cloud Volumes ONTAP systems licensed through the Freemium or Essentials packages; only Cloud Volumes ONTAP systems licensed through the Professional package are supported.
 +
