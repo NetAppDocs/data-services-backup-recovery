@@ -44,8 +44,7 @@ For NetApp Backup and Recovery PAYGO licensing, a Console subscription is availa
 
 NetApp offers two AWS Marketplace deployment options where you can back up Cloud Volumes ONTAP data and on-premises data:
 
-
-* If you deploy Cloud Volumes ONTAP through the link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html[standalone listing in the AWS Marketplace], you can separately use that license for the subscription. You must convert the standalone license to the Essentials plan from the Professional plan to use both licenses. You must convert the standalone license to the Essentials plan from the Professional plan to use both licenses. 
+* If you deploy Cloud Volumes ONTAP through the link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html[standalone listing in the AWS Marketplace], you can separately use that license for the subscription. You must convert the standalone license to the Essentials plan from the Professional plan to use two licenses. 
 * If you use the link:https://aws.amazon.com/marketplace/pp/prodview-q7dg6zwszplri[NetApp Intelligent Services listing^], subscribe through that listing then https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html[associate the subscription with your AWS credentials^]. With this option, you can only have one license associated with the AWS credentials. 
 
 For an annual contract that enables you to bundle Cloud Volumes ONTAP and NetApp Backup and Recovery, you must set up the annual contract when you create a Cloud Volumes ONTAP system. This option doesn't enable you to back up on-premises data.
