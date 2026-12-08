@@ -107,6 +107,8 @@ Import the vCenter and SnapCenter Plug-in so that NetApp Backup and Recovery can
 
 The vCenter appears on the *Inventory* page with an "Unmanaged" status. NetApp Backup and Recovery has not yet taken over protection.
 
+If the import validation fails, NetApp Backup and Recovery doesn't add the vCenter, and the vCenter doesn't appear on the *Inventory* page. Verify the information that you entered, and then run the import again.
+
 TIP: If you forget the plug-in's admin password, you can reset it from the maintenance console of the SnapCenter Plug-in virtual appliance. Select *Application Configuration* > *Change username and password to login SCV UI*.
 
 == Manage the vCenter in NetApp Backup and Recovery
@@ -126,6 +128,8 @@ NOTE: If you continue, SnapCenter Plug-in schedules for this vCenter stop, and N
 .Result
 
 NetApp Backup and Recovery starts a migration job for the vCenter. When the migration completes, the *Inventory* page shows the vCenter with a "Managed" status, and the migrated resources appear in the inventory. After the migration, scheduled backups from the SnapCenter Plug-in no longer run, and NetApp Backup and Recovery manages the vCenter.
+
+If the migration fails, remove the vCenter from the NetApp Backup and Recovery *Inventory* page, and then <<import-the-vcenter-and-snapcenter-plug-in-metadata,import the vCenter and SnapCenter Plug-in metadata>> again. 
 
 NOTE: If the *Manage* operation fails because the SnapCenter Plug-in credential is missing, import the SnapCenter Plug-in again, and then manage the vCenter.
 
