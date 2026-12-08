@@ -17,7 +17,7 @@ For details about NetApp Console local deployment, refer to the https://docs.net
 === Kubernetes workloads enhancement
 In this release, NetApp Backup and Recovery introduces the following enhancement for Kubernetes workloads:
 
-* *GA support for air-gapped resources*: If running NetApp Backup and Recovery in NetApp Console local deployment, you can discover, protect, and restore air-gapped Kubernetes resources. This feature is no longer in preview and is now generally available for this release.
+* *GA support for air-gapped resources*: If you run NetApp Backup and Recovery in NetApp Console local deployment, you can discover, protect, and restore air-gapped Kubernetes resources. This feature is no longer in preview and is now generally available for this release.
 
 For details about protecting Kubernetes workloads, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html[Learn about protecting Kubernetes workloads with NetApp Backup and Recovery^].
 

@@ -149,6 +149,8 @@ sidebar:
               url: /br-use-vmware-protect-overview.html
             - title: Discover VMware workloads
               url: /br-use-vmware-discovery.html
+            - title: Migrate from the SnapCenter Plug-in for VMware
+              url: /br-use-vmware-migrate-scv.html
             - title: Manage VMware protection groups
               url: /br-use-vmware-protection-groups.html
             - title: Manage VMware backup policies
@@ -170,7 +172,7 @@ sidebar:
                     - title: Restore VMware guest files and folders
                       url: /br-use-vmware-restore-guest-files-and-folders-from-vmdks.html
                 #    - title: Set up proxy VMs for restore operations
-                #      url: /vmware-set-up-proxy-vms-for-restore-operations.html
+                #       url: /vmware-set-up-proxy-vms-for-restore-operations.html
                  #   - title: Configure credentials for VM guest file restores
                   #    url: /br-use-vmware-configure-credentials-for-vm-guest-file-restores.html
                    # - title: Extend the time of a guest file restore session
